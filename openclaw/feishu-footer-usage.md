@@ -4,11 +4,7 @@
 
 ## 问题背景
 
-在 OpenClaw 中配置了飞书卡片 footer，期望在消息底部显示：
-
-```
-Agent: xxx | Model: xxx | Provider: xxx
-```
+在 OpenClaw 中配置了飞书卡片 footer，期望在消息底部显示 token 使用量等信息。
 
 配置如下：
 
@@ -165,22 +161,28 @@ const closeStreaming = async () => {
 在飞书对话框中输入 `/usage full` 后，footer 终于显示了！
 
 ```
-Agent: mime-feishu | Model: glm-5 | Provider: tencentcodingplan
+Usage: 325k in / 692 out · est $0.0000 · session agent:mime-feishu:feishu:direct:ou_xxx
 ```
+
+显示内容包括：
+- Token 使用量（in/out）
+- 预估成本
+- 会话标识
 
 ### 原因
 
 OpenClaw 提供了一个命令来控制 footer 显示：
 
 ```
-/usage <off|tokens|full>
+/usage <off|tokens|full|cost>
 ```
 
 | 参数 | 效果 |
 |------|------|
 | `off` | 关闭 usage footer |
 | `tokens` | 显示 token 使用量 |
-| `full` | 显示完整信息（Agent/Model/Provider） |
+| `full` | 显示完整信息（token + 成本 + 会话） |
+| `cost` | 显示成本信息 |
 
 配置文件中的 `footer.elapsed` 和 `footer.status` 只是**默认值**，实际显示由**会话级别**的 `/usage` 命令控制。
 
@@ -241,7 +243,8 @@ OpenClaw 有很多命令行交互功能，有些功能是通过命令动态控�
 |------|------|
 | `/usage off` | 关闭 footer |
 | `/usage tokens` | 显示 token 使用量 |
-| `/usage full` | 显示完整信息 |
+| `/usage full` | 显示完整信息（token + 成本 + 会话） |
+| `/usage cost` | 显示成本信息 |
 | `/help` | 查看帮助 |
 | `/status` | 查看状态 |
 

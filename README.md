@@ -38,7 +38,7 @@ ai-troubleshooting-dataset/
 
 | 文件 | 日期 | 问题 | 关键发现 |
 |------|------|------|----------|
-| [openclaw/feishu-footer-usage.md](./openclaw/feishu-footer-usage.md) | 2026-03-17 | 飞书卡片 footer 不显示 | 需要执行 `/usage full` 命令，而非配置文件 |
+| [openclaw/feishu-footer-usage.md](./openclaw/feishu-footer-usage.md) | 2026-03-17 | 飞书卡片 footer 不显示 | 需要执行 `/usage full` 命令显示 token 使用量 |
 
 ---
 
